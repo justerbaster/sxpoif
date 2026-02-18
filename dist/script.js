@@ -1125,3 +1125,19 @@ function playAudio(sound) {
     sound.volume = 0.5;
     sound.play(); // Play sound
 }
+
+$(function() {
+    var el = $('.loading-screen__num');
+    var duration = 2200;
+    var step = duration / 100;
+    var p = 0;
+    var timer = setInterval(function() {
+        p++;
+        el.text(p);
+        if (p >= 100) {
+            clearInterval(timer);
+            $('.loading-screen').addClass('loading-screen--done');
+            setTimeout(function() { $('.loading-screen').remove(); }, 500);
+        }
+    }, step);
+});
