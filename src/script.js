@@ -1074,11 +1074,10 @@ $('input').keydown(function(e){
     var keyCode = e.keyCode || e.which;
     if (keyCode == '13'){
         if($('input').val() != '') {
-            playSound(buttonClick)
             $('.name_modal').css('left','-200%');
             $('.intro_modal').css('left','0%');
-            $('.username h2').html($('input').val())
-            playAudio(bg)
+            $('.username h2').html($('input').val());
+            try { playSound(buttonClick); playAudio(bg); } catch(e) {}
         } else {
             $('input').css('border-color', '#f16059')
         }
@@ -1088,11 +1087,10 @@ $('input').keydown(function(e){
 
 $('.next').click(function() {
     if($('input').val() != '') {
-        playSound(buttonClick)
         $('.name_modal').css('left','-200%');
         $('.intro_modal').css('left','0%');
-        $('.username h2').html($('input').val())
-        playAudio(bg)
+        $('.username h2').html($('input').val());
+        try { playSound(buttonClick); playAudio(bg); } catch(e) {}
     } else {
         $('input').css('border-color', '#f16059')
     }
@@ -1115,15 +1113,19 @@ function animateValue(c, start, end, duration) {
 
 // ## Create a function to play our sounds
 function playSound(sound) {
-    if (globals.audio) {
-        sound.play(); // Play sound
-    }
+    try {
+        if (globals.audio && sound) sound.play();
+    } catch (e) {}
 }
 
 function playAudio(sound) {
-    sound.loop = true;
-    sound.volume = 0.5;
-    sound.play(); // Play sound
+    try {
+        if (sound) {
+            sound.loop = true;
+            sound.volume = 0.5;
+            sound.play();
+        }
+    } catch (e) {}
 }
 
 $(function() {

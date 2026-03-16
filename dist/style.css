@@ -1,6 +1,7 @@
 @font-face {
   font-family: pixles;
   src: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/04B_03__.TTF);
+  font-display: swap;
 }
 .releasedHeader .pixelsTop::before, .followButton .pixelsTop::before, .releasedHeader .pixelsTop::after, .followButton .pixelsTop::after, .releasedHeader .pixelsBottom::after, .followButton .pixelsBottom::after, .achievementsButton .pixelsTop::before, .achievementsButton .pixelsTop::after, .achievementsButton .pixelsBottom::after, .research_modal .item.researched .research_button .pixelsTop::before, .research_modal .item.researched .research_button .pixelsTop::after, .research_modal .item.researched .research_button .pixelsBottom::after, .research_modal .item.unavailable .research_button .pixelsTop::before, .research_modal .item.unavailable .research_button .pixelsTop::after, .research_modal .item.unavailable .research_button .pixelsBottom::after, .researchButton_counter .pixelsTop::before, .researchButton .pixelsTop::before, .researchButton_counter .pixelsTop::after, .researchButton .pixelsTop::after, .researchButton_counter .pixelsBottom::after, .researchButton .pixelsBottom::after, .followXButton .pixelsTop::before, .followXButton .pixelsTop::after, .followXButton .pixelsBottom::after, .followXButton .pixelsBottom::before, .buyButton .pixelsTop::before, .buyButton .pixelsTop::after, .buyButton .pixelsBottom::after, .buyButton .pixelsBottom::before, .followers .pixelsTop::before, .followers .pixelsTop::after, .followers .pixelsBottom::after, .released_pen__bottom .pixelsTop::before, .released_pen__top .pixelsTop::before, .pen_html .pixelsTop::before, .pen_css .pixelsTop::before, .pen_js .pixelsTop::before, .pen_design .pixelsTop::before, .releasedEmpty .pixelsTop::before, .pip .pixelsTop::before, .mystats .pixelsTop::before, .pen .pixelsTop::before, .make .pixelsTop::before, .complete_modal .pixelsTop::before, .research_modal .pixelsTop::before, .featured_modal .pixelsTop::before, .intro_modal .pixelsTop::before, .name_modal .pixelsTop::before, .endGame .pixelsTop::before, .researchProgress .pixelsTop::before, .username .pixelsTop::before, .startMashing .pixelsTop::before, .auto .pixelsTop::before, .released_pen__bottom .pixelsTop::after, .released_pen__top .pixelsTop::after, .pen_html .pixelsTop::after, .pen_css .pixelsTop::after, .pen_js .pixelsTop::after, .pen_design .pixelsTop::after, .releasedEmpty .pixelsTop::after, .pip .pixelsTop::after, .mystats .pixelsTop::after, .pen .pixelsTop::after, .make .pixelsTop::after, .complete_modal .pixelsTop::after, .research_modal .pixelsTop::after, .featured_modal .pixelsTop::after, .intro_modal .pixelsTop::after, .name_modal .pixelsTop::after, .endGame .pixelsTop::after, .researchProgress .pixelsTop::after, .username .pixelsTop::after, .startMashing .pixelsTop::after, .auto .pixelsTop::after, .released_pen__bottom .pixelsBottom::after, .released_pen__top .pixelsBottom::after, .pen_html .pixelsBottom::after, .pen_css .pixelsBottom::after, .pen_js .pixelsBottom::after, .pen_design .pixelsBottom::after, .releasedEmpty .pixelsBottom::after, .pip .pixelsBottom::after, .mystats .pixelsBottom::after, .pen .pixelsBottom::after, .make .pixelsBottom::after, .complete_modal .pixelsBottom::after, .research_modal .pixelsBottom::after, .featured_modal .pixelsBottom::after, .intro_modal .pixelsBottom::after, .name_modal .pixelsBottom::after, .endGame .pixelsBottom::after, .researchProgress .pixelsBottom::after, .username .pixelsBottom::after, .startMashing .pixelsBottom::after, .auto .pixelsBottom::after {
   display: block;
@@ -774,7 +775,7 @@
   transition: all 0.5s;
   height: 250px;
   position: absolute !important;
-  z-index: 3;
+  z-index: 4;
   left: 0;
   right: 0;
   margin: auto;
@@ -851,7 +852,7 @@
   width: 600px;
   height: 250px;
   position: absolute !important;
-  z-index: 3;
+  z-index: 4;
   transition: all 0.5s;
   right: 0;
   margin: auto;
@@ -1362,7 +1363,7 @@ h2 {
 
 body,
 button {
-  font-family: pixles;
+  font-family: pixles, "Courier New", monospace;
   text-transform: uppercase;
   font-size: 16px;
   line-height: 20px;

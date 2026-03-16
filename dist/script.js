@@ -1,19 +1,19 @@
-bg = new Audio('https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/bgG.mp3');
-buttonClick = new Audio('https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/Buttonclick.mp3');
-featured = new Audio('https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/featured.mp3');
-slideSlow = new Audio('https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/slideSlow.mp3');
-countStats = new Audio('https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/Countupstats.mp3');
-researchClick = new Audio('https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/researchClick.mp3');
-researchInactive = new Audio('https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/researchInactive.mp3');
-slideFast = new Audio('https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/slideFast.mp3');
-featuredModal = new Audio('https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/featuredModal.mp3');
-researchComplete = new Audio('https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/researchComplete.mp3');
+bg = new Audio('./audio/bgG.mp3');
+buttonClick = new Audio('./audio/Buttonclick.mp3');
+featured = new Audio('./audio/featured.mp3');
+slideSlow = new Audio('./audio/slideSlow.mp3');
+countStats = new Audio('./audio/Countupstats.mp3');
+researchClick = new Audio('./audio/researchClick.mp3');
+researchInactive = new Audio('./audio/researchInactive.mp3');
+slideFast = new Audio('./audio/slideFast.mp3');
+featuredModal = new Audio('./audio/featuredModal.mp3');
+researchComplete = new Audio('./audio/researchComplete.mp3');
 
 const penProgressEl = $('.pen');
 const statAddSounds = []
 
 for(i = 0; i < 10; i++) {
-    let a  = new Audio('https://s3-us-west-2.amazonaws.com/s.cdpn.io/217233/statAdd.mp3');
+    let a  = new Audio('./audio/statAdd.mp3');
     statAddSounds.push(a)
 }
 
@@ -986,13 +986,13 @@ function gameLoop() {
     window.requestAnimationFrame(gameLoop);
 }
 
-$('.go').click(function(){
-    playSound(buttonClick)
-    $('.intro_modal').fadeOut(function(){
-        $('.overlay').fadeOut();
-        globals.paused = false
-    })
-})
+$(document).on('click', '.intro_modal .go', function(e) {
+    e.preventDefault();
+    globals.paused = false;
+    $('.intro_modal').css('display', 'none');
+    $('.overlay').fadeOut(400);
+    playSound(buttonClick);
+});
 
 window.requestAnimationFrame(gameLoop);
 
@@ -1069,34 +1069,31 @@ class Grain {
 const el = document.querySelector('.grain');
 const grain = new Grain(el);
 
-$('input').keydown(function(e){
-    if (!e) e = window.event;
-    var keyCode = e.keyCode || e.which;
-    if (keyCode == '13'){
-        if($('input').val() != '') {
-            playSound(buttonClick)
-            $('.name_modal').css('left','-200%');
-            $('.intro_modal').css('left','0%');
-            $('.username h2').html($('input').val())
-            playAudio(bg)
-        } else {
-            $('input').css('border-color', '#f16059')
-        }
+function doNext() {
+    var val = ($('.name_modal input').val() || '').trim();
+    if (val !== '') {
+        $('.name_modal').css('left', '-200%');
+        $('.intro_modal').css('left', '0%');
+        $('.username h2').html(val);
+        playSound(buttonClick);
+        playAudio(bg);
+    } else {
+        $('.name_modal input').css('border-color', '#f16059');
+    }
+}
+
+$(document).on('click', '.name_modal .next', function(e) {
+    e.preventDefault();
+    doNext();
+});
+
+$(document).on('keydown', '.name_modal input', function(e) {
+    if ((e.keyCode || e.which) === 13) {
+        e.preventDefault();
+        doNext();
         return false;
     }
-})
-
-$('.next').click(function() {
-    if($('input').val() != '') {
-        playSound(buttonClick)
-        $('.name_modal').css('left','-200%');
-        $('.intro_modal').css('left','0%');
-        $('.username h2').html($('input').val())
-        playAudio(bg)
-    } else {
-        $('input').css('border-color', '#f16059')
-    }
-})
+});
 
 function animateValue(c, start, end, duration) {
     var range = end - start;
@@ -1113,31 +1110,20 @@ function animateValue(c, start, end, duration) {
     }, stepTime);
 }
 
-// ## Create a function to play our sounds
 function playSound(sound) {
-    if (globals.audio) {
-        sound.play(); // Play sound
-    }
+    if (!globals.audio || !sound) return;
+    try {
+        var p = sound.play();
+        if (p && p.catch) p.catch(function() {});
+    } catch (e) {}
 }
 
 function playAudio(sound) {
-    sound.loop = true;
-    sound.volume = 0.5;
-    sound.play(); // Play sound
+    if (!sound) return;
+    try {
+        sound.loop = true;
+        sound.volume = 0.5;
+        var p = sound.play();
+        if (p && p.catch) p.catch(function() {});
+    } catch (e) {}
 }
-
-$(function() {
-    var el = $('.loading-screen__num');
-    var duration = 2200;
-    var step = duration / 100;
-    var p = 0;
-    var timer = setInterval(function() {
-        p++;
-        el.text(p);
-        if (p >= 100) {
-            clearInterval(timer);
-            $('.loading-screen').addClass('loading-screen--done');
-            setTimeout(function() { $('.loading-screen').remove(); }, 500);
-        }
-    }, step);
-});
